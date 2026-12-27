@@ -48,18 +48,7 @@ def decompose_intrinsic_retinex(
     alpha_mask: np.ndarray,
     eps: float = 1e-3,
 ) -> Tuple[np.ndarray, np.ndarray, Dict[str, float]]:
-    """Decompose an RGB layer into intrinsic albedo (reflectance) and shading (illumination).
-
-    Uses chromaticity-aware multi-scale normalized smoothing in linear log-luminance
-    space to preserve sharp reflectance boundaries while extracting smooth shading.
-    Guarantees accurate multiplicative reconstruction: I_lin ≈ Albedo_lin * Shading.
-
-    Returns
-    -------
-    albedo_uint8 : np.ndarray  (H, W, 3) uint8 sRGB albedo
-    shading_uint8 : np.ndarray (H, W, 3) uint8 grayscale shading broadcast to 3ch
-    metrics : dict             reconstruction fidelity inside alpha mask
-    """
+    """Split a masked RGB layer into albedo and shading using log-luminance smoothing."""
     rgb_srgb = rgb_uint8.astype(np.float32) / 255.0
     rgb_lin = srgb_to_linear(rgb_srgb)
     valid = (alpha_mask > 0.1).astype(np.float32)

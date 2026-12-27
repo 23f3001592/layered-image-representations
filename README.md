@@ -1,78 +1,76 @@
 # Layered Representations from a Single Image
 
-**Deep Learning for Computer Vision (DLCV) Project**
+DLCV Course Project
 
-| Field | Details |
-|---|---|
-| **Name** | Gaurav Agnihotri |
-| **Roll No.** | `23f3001592` |
-| **Student Email** | `23f3001592@ds.study.iitm.ac.in` |
-| **Term** | Sept 2026 |
-| **GitHub Repository** | https://github.com/23f3001592/layered-image-representations |
+- **Name:** Gaurav Agnihotri
+- **Roll No.:** 23f3001592
+- **Student Email:** 23f3001592@ds.study.iitm.ac.in
+- **Term:** Sept 2026
+- **GitHub:** https://github.com/23f3001592/layered-image-representations
 
-Given a single bitmap RGB image, this project decomposes the scene into a **depth-ordered stack of semantically grouped RGBA layers**, inpaints occluded background regions for clean editing/parallax, and performs **per-layer intrinsic appearance decomposition** into **albedo (reflectance)** and **shading (illumination)**.
+## About the Project
 
-## Key Features & Deliverables
+Given a single RGB image, this project separates it into a stack of RGBA layers ordered from nearest to farthest. Each layer groups related pixels together, has an alpha mask, and is ordered using an estimated inverse depth map. I also added the stretch goal from the project statement: splitting each layer into albedo (base color) and shading (lighting).
 
-- **(a) Semantic Grouping**: Dense semantic segmentation via **SegFormer-B2 (ADE20K)** (`nvidia/segformer-b2-finetuned-ade-512-512`), consolidated into interpretable semantic layers (`people`, `animals`, `vehicles`, `furniture`, `vegetation`, `architecture`, `water`, `sky`, `ground`, `objects`) with morphological cleanup and edge-feathered RGBA alpha masks.
-- **(b) Depth Order (Near → Far)**: Monocular inverse-depth estimation via **Depth Anything V2 Small** (`depth-anything/Depth-Anything-V2-Small-hf`). Each semantic layer is ranked by its masked median inverse depth from `layer_00` (nearest foreground) to `layer_NN` (farthest background).
-- **(c) Intrinsic Appearance Split (Stretch Goal)**: Chromaticity-aware multi-scale Retinex decomposition in linear log-luminance space splits each RGBA layer into **albedo** and **shading** maps while preserving accurate multiplicative reconstruction (`I_lin ≈ A_lin × S_lin`).
-- **Background Inpainting**: Telea Navier-Stokes inpainting reconstructs occluded background behind foreground layers for hole-free editing and 2.5D parallax.
-- **Downstream Demos**:
-  - Exact Porter-Duff back-to-front recomposition verification (`PSNR`, `SSIM`, `MAE`, `RMSE`)
-  - Layer-wise relighting (warm key light / cool twilight)
-  - Animated 2.5D parallax GIF export
-  - Self-contained interactive HTML Layer Explorer (`outputs/results/viewer.html`)
+Besides saving the layer images, the code also checks how closely the layers recombine to the original image (PSNR, SSIM, MAE), inpaints the background behind foreground layers, generates simple 2.5D parallax GIFs, and creates a small HTML file to toggle layers and preview them in the browser.
 
-## Project Structure
+## Backends
+
+The code supports two modes:
+
+- `--backend dl` uses pretrained Hugging Face models: `depth-anything/Depth-Anything-V2-Small-hf` for depth and `nvidia/segformer-b2-finetuned-ade-512-512` for semantic segmentation.
+- `--backend fast` runs on CPU without downloading large model weights, using a mix of depth cues (vertical position, sharpness, dark channel haze, color saliency) and SLIC superpixel clustering in LAB color space.
+
+The results committed in this repo were run with `--backend fast` because PyTorch downloads were very slow on my connection (~15 KB/s). If you have `torch` and `transformers` installed (or run on Colab), you can pass `--backend dl` directly.
+
+## Folder Layout
 
 ```text
-.
-├── src/layered_repr/
-│   ├── __init__.py
-│   ├── models.py          # Depth Anything V2 & SegFormer-B2 wrappers
-│   ├── decomposition.py   # Layering, depth sort, Retinex intrinsic split, inpainting, parallax
-│   ├── metrics.py         # PSNR, SSIM, MAE, RMSE, depth margin
-│   ├── visualize.py       # Publication figures & interactive HTML explorer
-│   └── cli.py             # End-to-end CLI
-├── scripts/
-│   ├── generate_vector_sample.py
-│   └── generate_report_pdf.py
-├── tests/
-│   └── test_pipeline.py
-├── data/samples/          # Multi-domain benchmark images
-├── outputs/results/       # Per-scene RGBA stacks, albedo/shading, parallax GIF, viewer.html
-├── report/
-│   ├── REPORT.md
-│   ├── Project_Report.pdf
-│   └── figures/
-├── pyproject.toml
-└── requirements.txt
+src/layered_repr/
+  models.py          depth and segmentation classes (dl and fast modes)
+  decomposition.py   layering, sorting, Retinex albedo/shading, inpainting, parallax
+  metrics.py         PSNR, SSIM, MAE, RMSE, depth gap
+  visualize.py       matplotlib plots and viewer.html generator
+  cli.py             command line script
+scripts/
+  prepare_samples.py
+  generate_vector_sample.py
+  generate_report_docx.py
+  generate_report_pdf.py
+tests/
+  test_pipeline.py
+data/samples/        5 sample images used for testing
+outputs/results/     saved RGBA layers, albedo/shading, parallax GIFs, viewer.html
+report/
+  Project_Report.docx
+  Project_Report.pdf
+  REPORT.md
+  figures/
 ```
 
-## Quick Start
+## How to Run
 
 ```bash
-# 1. Create environment & install dependencies
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
-uv pip install -e .
+uv pip install -e . --no-deps
 
-# 2. Run unit tests
+# run tests
 pytest -v
 
-# 3. Decompose images (single file or directory)
-layered-repr --input data/samples --output outputs/results --figures report/figures --parallax-gif
+# run on the sample images
+layered-repr --input data/samples --output outputs/results --figures report/figures --backend fast --parallax-gif
+
+# regenerate the Word and PDF reports
+python scripts/generate_report_docx.py
+python scripts/generate_report_pdf.py
 ```
 
-After running, open `outputs/results/viewer.html` in any browser to toggle layers, inspect depth order, switch between **RGBA / Albedo / Shading** views, and drag the interactive parallax slider.
+Open `outputs/results/viewer.html` in a browser to turn layers on/off, switch between RGBA, albedo, and shading views, and move the parallax slider.
 
 ## Report
 
-- Full Markdown Report: [`report/REPORT.md`](report/REPORT.md)
-- Formatted PDF Report: [`report/Project_Report.pdf`](report/Project_Report.pdf)
-
-## GitHub
-
-Target repository: `https://github.com/23f3001592/layered-image-representations`
+- Word document: `report/Project_Report.docx`
+- PDF version (matches Word layout): `report/Project_Report.pdf`
+- Markdown version: `report/REPORT.md`

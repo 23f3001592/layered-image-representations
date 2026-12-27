@@ -11,9 +11,7 @@ from PIL import Image
 from skimage.segmentation import slic
 
 
-# Coarse semantic grouping mapped from ADE20K class labels (case-insensitive substring match).
-# Ensures interpretable layer groups aligned with the project specification:
-# (people, animals, vehicles, furniture, plants/vegetation, objects, architecture/background).
+# Coarse semantic groups mapped from ADE20K class labels.
 SEMANTIC_GROUP_RULES: List[Tuple[str, Tuple[str, ...]]] = [
     (
         "people",
@@ -260,10 +258,7 @@ class SegFormerSegmenter:
 
 
 class MultiCueDepthEstimator:
-    """Fast CPU monocular depth estimator fusing perspective, focus, dark-channel & saliency cues.
-
-    Outputs normalized inverse depth in [0, 1] where higher values correspond to nearer surfaces.
-    """
+    """Fast CPU depth estimate from perspective, sharpness, haze, and color saliency."""
 
     def predict(self, image: Image.Image) -> np.ndarray:
         rgb = np.array(image.convert("RGB"), dtype=np.float32) / 255.0

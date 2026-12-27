@@ -1,4 +1,4 @@
-"""Visualization helpers: publication-grade matplotlib figures & interactive HTML viewer."""
+"""Matplotlib plotting helpers and offline HTML layer viewer."""
 
 from __future__ import annotations
 

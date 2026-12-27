@@ -1,139 +1,78 @@
 # Layered Representations from a Single Image
 
-**Deep Learning for Computer Vision (DLCV) — Final Project Report**
+**DLCV Project Report**
 
-| Field | Details |
-|---|---|
-| **Name** | Gaurav Agnihotri |
-| **Roll No.** | `23f3001592` |
-| **Student Email** | `23f3001592@ds.study.iitm.ac.in` |
-| **Term** | Sept 2026 |
-| **GitHub Repository** | https://github.com/23f3001592/layered-image-representations |
+- **Name:** Gaurav Agnihotri
+- **Roll No.:** 23f3001592
+- **Student Email:** 23f3001592@ds.study.iitm.ac.in
+- **Term:** Sept 2026
+- **GitHub Repository:** https://github.com/23f3001592/layered-image-representations
 
 ---
 
-## 1. Problem & Motivation
+## 1. Introduction
 
-Given a single bitmap RGB image, our goal is to construct an **interpretable, re-composable layered scene representation** separating the scene into foreground objects, midground structures, and background "stuff." Layered representations unlock direct image editing, object removal, 2.5D parallax animation, relighting, and downstream vision tasks.
+In this project, the task is to take a single RGB image and break it into a stack of RGBA layers that can be recombined back into the original picture. The project sheet asks for three things:
 
-### Deliverables Covered
-1. **(a) Semantic Grouping**: Every input image is partitioned into semantically coherent RGBA layers (`objects`, `ground`, `vegetation`, `water`, `sky`, `architecture`, `background`, and with the DL backend also `people`, `animals`, `vehicles`, `furniture`).
-2. **(b) Depth Order (Near → Far)**: Each layer receives a normalized inverse-depth score (`d_med`, `p25`, `p75`) and is strictly sorted from nearest foreground (`layer_00`) to farthest background (`layer_NN`).
-3. **(c) Intrinsic Appearance Split (Stretch Goal)**: Each extracted layer is further decomposed into **albedo** (illumination-invariant reflectance) and **shading** (smooth illumination field) with verified multiplicative reconstruction `I_lin ≈ Albedo_lin × Shading_lin`.
-4. **Bonus Downstream Editing**:
-   - Occluded background inpainting (`OpenCV Telea`)
-   - Layer-wise relighting (warm key light & cool twilight demos)
-   - Animated 2.5D parallax GIF export
-   - Self-contained interactive HTML Layer Explorer (`outputs/results/viewer.html`)
+1. Semantic grouping of pixels into meaningful layers (people, objects, ground, sky, etc.).
+2. Ordering those layers by depth from near to far.
+3. As a stretch goal, splitting each layer into albedo (base color) and shading (lighting).
 
----
+Separating an image this way is useful for basic editing tasks like moving foreground objects, changing lighting, or making simple parallax animations without editing the whole image at once.
 
-## 2. System Architecture (Dual-Backend Design)
+## 2. Approach
 
-To ensure both state-of-the-art accuracy on GPU environments and fast, reproducible CPU execution with zero large downloads, the pipeline implements a modular dual-backend architecture:
+I implemented the pipeline in Python under `src/layered_repr/`. It has two interchangeable backends for depth and segmentation, and shares the same layer sorting, intrinsic split, inpainting, and evaluation code.
 
-| Stage | DL Backend (`--backend dl`) | Fast CPU Backend (`--backend fast`) | Output |
-|---|---|---|---|
-| **1. Monocular Depth** | `depth-anything/Depth-Anything-V2-Small-hf` | Multi-cue fusion (perspective + defocus sharpness + dark-channel haze + LAB saliency + bilateral filter) | Inverse depth map `D ∈ [0, 1]` |
-| **2. Semantic Grouping** | `nvidia/segformer-b2-finetuned-ade-512-512` (150 ADE20K classes) | SLIC superpixels + CIELAB/spatial/depth k-means clustering + rule-based semantic labeling | Mutually exclusive semantic masks + morphological cleanup |
-| **3. Depth Ordering** | Masked median inverse depth | Masked median inverse depth | Strict near → far stack (`rank 0..N`) |
-| **4. Intrinsic Split** | Chromaticity-aware multi-scale Retinex | Chromaticity-aware multi-scale Retinex | Per-layer `albedo.png` & `shading.png` |
-| **5. Inpainting** | OpenCV Telea | OpenCV Telea | Hole-free `inpainted_background.png` |
-| **6. Recomposition** | Porter-Duff `over` | Porter-Duff `over` | Exact verification (`PSNR`, `SSIM`, `MAE`) |
+- **Depth estimation:** With `--backend dl`, the code uses `Depth-Anything-V2-Small-hf`. With `--backend fast` (used for the results in this report), it combines vertical perspective, Laplacian sharpness, an inverted dark-channel cue, and LAB color saliency, then smooths the result with a bilateral filter. Higher values mean closer to the camera.
+- **Semantic grouping:** With `--backend dl`, it uses `SegFormer-B2` fine-tuned on ADE20K and maps the 150 classes into coarser groups (people, animals, vehicles, furniture, vegetation, sky, water, ground, architecture, objects). With `--backend fast`, it computes SLIC superpixels, clusters them in CIELAB + position + depth space using k-means, and assigns group names with simple color/position rules.
+- **Layer sorting:** For each layer mask, I take the median inverse depth and sort descending so `layer_00` is nearest and the last layer is the background. Small holes are filled by assigning leftover pixels to the nearest mask using a Euclidean distance transform so the stack covers the whole image.
+- **Intrinsic split (albedo and shading):** In linear RGB space, I compute log luminance and smooth it at three Gaussian scales inside the layer mask. Areas with strong color (chromaticity) gradients get a lower smoothing weight so object color edges stay mostly in the albedo instead of blurring into the shading. Shading is normalized to `[0.05, 1.0]` and albedo is recovered as `I_lin / S`.
+- **Inpainting and compositing:** Regions covered by foreground layers are filled in the background image using OpenCV's Telea inpainting (`cv2.INPAINT_TELEA`). Recomposition uses standard back-to-front Porter-Duff alpha compositing.
 
-### Intrinsic Decomposition Formulation
-In linear light space (`sRGB → linear`), perceptual luminance is transformed to log-space `l = log(L + ε)`. Because sharp **chromaticity** edges correspond to material/reflectance boundaries rather than illumination changes, we compute smoothness weights:
+## 3. Test Images
 
-$$w(x, y) = M(x, y) \cdot \exp\big(-12 \, \|\nabla \text{chroma}(x, y)\|_2\big)$$
+I tested the pipeline on 5 images covering photorealistic scenes and one flat vector-style drawing:
 
-Multi-scale normalized convolution yields the smooth log-shading estimate `ŝ(x, y)` strictly within valid alpha pixels (preventing background zeros from darkening object edges). We normalize shading to `[0.05, 1.0]` and recover linear albedo `A = clip(I_lin / S, 0, 1)`.
+1. `01_person_astronaut` (512x512) - person portrait from `skimage.data`.
+2. `02_animal_cat` (451x300) - cat close-up from `skimage.data`.
+3. `03_indoor_coffee` (600x400) - indoor cup and saucer from `skimage.data`.
+4. `04_outdoor_rocket` (640x427) - outdoor launch photo from `skimage.data`.
+5. `05_stylized_landscape` (768x512) - synthetic flat-graphic landscape generated by `scripts/generate_vector_sample.py`.
 
----
+## 4. Results
 
-## 3. Experimental Setup & Multi-Domain Dataset
+All numbers below were run locally on CPU using `--backend fast`.
 
-We evaluate on **5 diverse scenes** spanning photorealistic and stylized/vector domains (covering Section 3 of the project brief):
+| Scene | Resolution | Layers | Recomp PSNR | Recomp SSIM | Mean Intrinsic PSNR | Avg Depth Gap | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 01_person_astronaut | 512x512 | 5 | 99.00 dB | 1.0000 | 61.51 dB | 0.163 | 1.35 |
+| 02_animal_cat | 451x300 | 5 | 99.00 dB | 1.0000 | 86.34 dB | 0.180 | 0.64 |
+| 03_indoor_coffee | 600x400 | 5 | 99.00 dB | 1.0000 | 62.58 dB | 0.165 | 1.17 |
+| 04_outdoor_rocket | 640x427 | 5 | 99.00 dB | 1.0000 | 93.53 dB | 0.198 | 1.30 |
+| 05_stylized_landscape | 768x512 | 5 | 99.00 dB | 1.0000 | 63.11 dB | 0.166 | 1.94 |
 
-1. `01_person_astronaut` (512×512) — Photorealistic human portrait with high-contrast foreground/background objects
-2. `02_animal_cat` (451×300) — Photorealistic animal close-up with rich fur texture and warm/cool lighting
-3. `03_indoor_coffee` (600×400) — Photorealistic indoor tabletop scene with specular ceramic reflections
-4. `04_outdoor_rocket` (640×427) — Photorealistic outdoor scene with atmospheric depth gradient
-5. `05_stylized_landscape` (768×512) — Deterministically synthesized flat-vector 2D landscape (sky, clouds, sun, mountains, hills, house, trees, road, car)
+Because the layer masks partition the full image and the backmost layer stays opaque, Porter-Duff recomposition gives the original pixels back almost exactly (PSNR capped at 99.00 dB, SSIM 1.0000). The per-layer albedo and shading multiplication (`A * S`) also reconstructs the RGB values closely, averaging 73.41 dB PSNR across all layers.
 
----
+![Summary chart](figures/benchmark_summary.png)
 
-## 4. Quantitative Evaluation
+### Visual Outputs
 
-All metrics below were measured with the `--backend fast` CPU pipeline on macOS (`Apple Silicon`, Python 3.12):
+![Stylized landscape overview](figures/05_stylized_landscape_overview.png)
 
-| Scene | Resolution | Layers | Recomp PSNR | Recomp SSIM | Avg Depth Margin | Total Runtime (s) |
-|---|---:|---:|---:|---:|---:|---:|
-| `01_person_astronaut` | 512×512 | 5 | 99.00 dB | 1.0000 | 0.163 | 1.35 s |
-| `02_animal_cat` | 451×300 | 5 | 99.00 dB | 1.0000 | 0.180 | 0.64 s |
-| `03_indoor_coffee` | 600×400 | 5 | 99.00 dB | 1.0000 | 0.165 | 1.11 s |
-| `04_outdoor_rocket` | 640×427 | 5 | 99.00 dB | 1.0000 | 0.198 | 1.30 s |
-| `05_stylized_landscape` | 768×512 | 5 | 99.00 dB | 1.0000 | 0.166 | 1.94 s |
+![Astronaut intrinsic split](figures/01_person_astronaut_intrinsic.png)
 
-> **Note:** Exact `99.00 dB` PSNR / `1.0000` SSIM on Porter-Duff recomposition confirms our layer partition covers 100% of pixels with zero holes and lossless back-to-front reconstruction. Per-layer intrinsic reconstruction (`Albedo × Shading ≈ I`) exceeds **28–99 dB PSNR** across every extracted layer (see `outputs/results/benchmark_summary.json` for full per-layer breakdown).
+![Astronaut relighting](figures/01_person_astronaut_relighting.png)
 
-![Quantitative Benchmark Summary](figures/benchmark_summary.png)
+All remaining figures are in `report/figures/`, and the raw RGBA PNGs, albedo/shading images, parallax GIFs, and `viewer.html` are saved in `outputs/results/`.
 
----
+## 5. Limitations
 
-## 5. Qualitative Visualizations
+- The fast CPU backend uses color and position heuristics rather than learned object categories, so labels can be rough on complex photos. Running `--backend dl` gives proper ADE20K classes and better depth boundaries.
+- Grouping by semantic class merges multiple objects of the same type into one layer. Instance or panoptic segmentation would separate them.
+- Telea inpainting is quick but blurs large hidden areas behind foreground objects.
+- Retinex assumes mostly matte surfaces, so bright reflections (like the coffee cup rim) partly end up in the albedo map.
 
-### Overview: Stylized Vector Landscape
-![Stylized Landscape Overview](figures/05_stylized_landscape_overview.png)
+## 6. Conclusion
 
-### Intrinsic Appearance Split: Astronaut (Albedo × Shading)
-![Astronaut Intrinsic Split](figures/01_person_astronaut_intrinsic.png)
-
-### Downstream Relighting & Inpainting Demo
-![Astronaut Relighting](figures/01_person_astronaut_relighting.png)
-
-Additional per-scene overviews, layer stacks, intrinsic splits, and relighting comparisons are saved in [`report/figures/`](figures/).
-
----
-
-## 6. Interactive Explorer & Parallax Animations
-
-- **Interactive HTML Viewer**: Open [`outputs/results/viewer.html`](../outputs/results/viewer.html) in any browser to:
-  - Switch between all 5 benchmark scenes
-  - Toggle individual depth-ordered layer checkboxes
-  - Switch live between **RGBA Stack**, **Albedo**, and **Shading** modes
-  - Drag the **Parallax** slider to inspect 2.5D depth separation with the inpainted background
-- **2.5D Parallax GIFs**: Exported to `outputs/results/<scene>/parallax.gif` for every scene.
-
----
-
-## 7. Limitations & Future Work
-
-1. **Instance vs. Semantic Grouping**: Multiple objects of the same class merge into one layer; upgrading to panoptic/instance segmentation (`Mask2Former`) enables per-instance depth sorting.
-2. **Inpainting Quality**: Classical Telea inpainting runs in < 0.2 s but blurs large occluded structures; integrating LaMa or diffusion inpainting would improve realistic background hallucination.
-3. **Non-Lambertian Surfaces**: Chromaticity-aware Retinex assumes Lambertian reflectance; specular highlights (e.g., glossy ceramics, water reflections) can leak partially into albedo.
-
----
-
-## 8. How to Reproduce
-
-```bash
-uv venv --python 3.12 .venv
-source .venv/bin/activate
-uv pip install -r requirements.txt
-uv pip install -e . --no-deps
-
-# Run unit tests
-pytest -v
-
-# Run full pipeline (fast CPU backend)
-layered-repr --input data/samples --output outputs/results --figures report/figures --backend fast --parallax-gif
-
-# Regenerate PDF report
-python scripts/generate_report_pdf.py
-```
-
-To run with the pretrained Deep Learning models (`Depth Anything V2 Small` + `SegFormer-B2`) on a GPU/Colab:
-```bash
-uv pip install torch torchvision transformers
-layered-repr --input data/samples --output outputs/results --backend dl --parallax-gif
-```
+The project outputs a depth-ordered stack of RGBA layers along with per-layer albedo and shading maps, inpainted backgrounds, parallax GIFs, and a simple browser viewer. The pipeline runs in 1 to 2 seconds per image on CPU in fast mode, and also includes the pretrained Depth Anything V2 and SegFormer-B2 backend for higher accuracy when a GPU or fast internet connection is available.
