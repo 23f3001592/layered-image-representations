@@ -1,0 +1,124 @@
+{
+  "image_name": "03_indoor_coffee",
+  "width": 600,
+  "height": 400,
+  "num_layers": 5,
+  "recomposition_metrics": {
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "mae": 0.0,
+    "rmse": 0.0
+  },
+  "avg_depth_margin": 0.1646,
+  "timings_sec": {
+    "depth": 0.052,
+    "segmentation": 0.38,
+    "ordering": 0.013,
+    "intrinsic": 0.547,
+    "inpainting": 0.134,
+    "total": 1.171
+  },
+  "layers": [
+    {
+      "rank": 0,
+      "name": "layer_00_objects",
+      "semantic_group": "objects",
+      "fine_labels": [
+        "warm foreground subject",
+        "warm foreground subject",
+        "warm foreground subject"
+      ],
+      "area_ratio": 0.1838,
+      "depth_median": 0.8845,
+      "depth_p25": 0.7981,
+      "depth_p75": 0.9459,
+      "intrinsic_metrics": {
+        "psnr": 52.993,
+        "ssim": 1.0,
+        "mae": 0.00103,
+        "rmse": 0.00224
+      }
+    },
+    {
+      "rank": 1,
+      "name": "layer_01_objects_2",
+      "semantic_group": "objects_2",
+      "fine_labels": [
+        "warm foreground subject",
+        "warm foreground subject",
+        "warm foreground subject"
+      ],
+      "area_ratio": 0.1494,
+      "depth_median": 0.8343,
+      "depth_p25": 0.7718,
+      "depth_p75": 0.927,
+      "intrinsic_metrics": {
+        "psnr": 46.761,
+        "ssim": 1.0,
+        "mae": 0.00027,
+        "rmse": 0.00459
+      }
+    },
+    {
+      "rank": 2,
+      "name": "layer_02_objects_3",
+      "semantic_group": "objects_3",
+      "fine_labels": [
+        "warm foreground subject",
+        "midground / ambient region",
+        "midground / ambient region",
+        "warm foreground subject"
+      ],
+      "area_ratio": 0.251,
+      "depth_median": 0.5952,
+      "depth_p25": 0.5201,
+      "depth_p75": 0.6913,
+      "intrinsic_metrics": {
+        "psnr": 51.617,
+        "ssim": 0.9999,
+        "mae": 0.00049,
+        "rmse": 0.00263
+      }
+    },
+    {
+      "rank": 3,
+      "name": "layer_03_background_2",
+      "semantic_group": "background_2",
+      "fine_labels": [
+        "midground / ambient region",
+        "warm foreground subject",
+        "midground / ambient region"
+      ],
+      "area_ratio": 0.1594,
+      "depth_median": 0.2391,
+      "depth_p25": 0.1582,
+      "depth_p75": 0.3596,
+      "intrinsic_metrics": {
+        "psnr": 99.0,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    },
+    {
+      "rank": 4,
+      "name": "layer_04_background",
+      "semantic_group": "background",
+      "fine_labels": [
+        "midground / ambient region",
+        "warm foreground subject",
+        "midground / ambient region"
+      ],
+      "area_ratio": 0.2612,
+      "depth_median": 0.226,
+      "depth_p25": 0.1112,
+      "depth_p75": 0.3891,
+      "intrinsic_metrics": {
+        "psnr": 62.545,
+        "ssim": 1.0,
+        "mae": 0.00037,
+        "rmse": 0.00075
+      }
+    }
+  ]
+}

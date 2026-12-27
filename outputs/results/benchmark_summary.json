@@ -1,0 +1,625 @@
+[
+  {
+    "image_name": "01_person_astronaut",
+    "width": 512,
+    "height": 512,
+    "num_layers": 5,
+    "recomposition_metrics": {
+      "psnr": 99.0,
+      "ssim": 1.0,
+      "mae": 0.0,
+      "rmse": 0.0
+    },
+    "avg_depth_margin": 0.1629,
+    "timings_sec": {
+      "depth": 0.079,
+      "segmentation": 0.427,
+      "ordering": 0.014,
+      "intrinsic": 0.611,
+      "inpainting": 0.159,
+      "total": 1.347
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "layer_00_objects",
+        "semantic_group": "objects",
+        "fine_labels": [
+          "foreground subject",
+          "ground / road / floor",
+          "sky / upper backdrop",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.2982,
+        "depth_median": 0.7733,
+        "depth_p25": 0.6847,
+        "depth_p75": 0.907,
+        "intrinsic_metrics": {
+          "psnr": 28.027,
+          "ssim": 0.9969,
+          "mae": 0.02045,
+          "rmse": 0.03969
+        }
+      },
+      {
+        "rank": 1,
+        "name": "layer_01_ground",
+        "semantic_group": "ground",
+        "fine_labels": [
+          "ground / road / floor",
+          "foreground subject",
+          "midground / ambient region",
+          "sky / upper backdrop"
+        ],
+        "area_ratio": 0.1971,
+        "depth_median": 0.7529,
+        "depth_p25": 0.6613,
+        "depth_p75": 0.8012,
+        "intrinsic_metrics": {
+          "psnr": 38.161,
+          "ssim": 0.9999,
+          "mae": 0.00197,
+          "rmse": 0.01236
+        }
+      },
+      {
+        "rank": 2,
+        "name": "layer_02_background",
+        "semantic_group": "background",
+        "fine_labels": [
+          "midground / ambient region",
+          "sky / upper backdrop",
+          "ground / road / floor",
+          "sky / upper backdrop"
+        ],
+        "area_ratio": 0.143,
+        "depth_median": 0.4111,
+        "depth_p25": 0.343,
+        "depth_p75": 0.5406,
+        "intrinsic_metrics": {
+          "psnr": 43.366,
+          "ssim": 0.9997,
+          "mae": 0.00185,
+          "rmse": 0.00679
+        }
+      },
+      {
+        "rank": 3,
+        "name": "layer_03_sky",
+        "semantic_group": "sky",
+        "fine_labels": [
+          "sky / upper backdrop",
+          "sky / upper backdrop",
+          "midground / ambient region",
+          "ground / road / floor"
+        ],
+        "area_ratio": 0.1536,
+        "depth_median": 0.3725,
+        "depth_p25": 0.29,
+        "depth_p75": 0.4371,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 4,
+        "name": "layer_04_sky_2",
+        "semantic_group": "sky_2",
+        "fine_labels": [
+          "sky / upper backdrop",
+          "sky / upper backdrop",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.2109,
+        "depth_median": 0.1218,
+        "depth_p25": 0.0469,
+        "depth_p75": 0.2007,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "image_name": "02_animal_cat",
+    "width": 451,
+    "height": 300,
+    "num_layers": 5,
+    "recomposition_metrics": {
+      "psnr": 99.0,
+      "ssim": 1.0,
+      "mae": 0.0,
+      "rmse": 0.0
+    },
+    "avg_depth_margin": 0.1796,
+    "timings_sec": {
+      "depth": 0.014,
+      "segmentation": 0.234,
+      "ordering": 0.007,
+      "intrinsic": 0.278,
+      "inpainting": 0.082,
+      "total": 0.641
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "layer_00_objects_2",
+        "semantic_group": "objects_2",
+        "fine_labels": [
+          "warm foreground subject",
+          "ground / road / floor",
+          "midground / ambient region",
+          "warm foreground subject"
+        ],
+        "area_ratio": 0.2117,
+        "depth_median": 0.8202,
+        "depth_p25": 0.7128,
+        "depth_p75": 0.9301,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 1,
+        "name": "layer_01_ground",
+        "semantic_group": "ground",
+        "fine_labels": [
+          "ground / road / floor",
+          "warm foreground subject",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.2045,
+        "depth_median": 0.5753,
+        "depth_p25": 0.5078,
+        "depth_p75": 0.6347,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 2,
+        "name": "layer_02_objects",
+        "semantic_group": "objects",
+        "fine_labels": [
+          "warm foreground subject",
+          "midground / ambient region",
+          "midground / ambient region",
+          "warm foreground subject"
+        ],
+        "area_ratio": 0.1878,
+        "depth_median": 0.5428,
+        "depth_p25": 0.4651,
+        "depth_p75": 0.6267,
+        "intrinsic_metrics": {
+          "psnr": 79.123,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.00011
+        }
+      },
+      {
+        "rank": 3,
+        "name": "layer_03_background",
+        "semantic_group": "background",
+        "fine_labels": [
+          "midground / ambient region",
+          "warm foreground subject",
+          "warm foreground subject",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.2305,
+        "depth_median": 0.4026,
+        "depth_p25": 0.3303,
+        "depth_p75": 0.5202,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 4,
+        "name": "layer_04_background_2",
+        "semantic_group": "background_2",
+        "fine_labels": [
+          "midground / ambient region",
+          "warm foreground subject",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.1729,
+        "depth_median": 0.1017,
+        "depth_p25": 0.0494,
+        "depth_p75": 0.1699,
+        "intrinsic_metrics": {
+          "psnr": 55.575,
+          "ssim": 0.9999,
+          "mae": 0.00011,
+          "rmse": 0.00166
+        }
+      }
+    ]
+  },
+  {
+    "image_name": "03_indoor_coffee",
+    "width": 600,
+    "height": 400,
+    "num_layers": 5,
+    "recomposition_metrics": {
+      "psnr": 99.0,
+      "ssim": 1.0,
+      "mae": 0.0,
+      "rmse": 0.0
+    },
+    "avg_depth_margin": 0.1646,
+    "timings_sec": {
+      "depth": 0.052,
+      "segmentation": 0.38,
+      "ordering": 0.013,
+      "intrinsic": 0.547,
+      "inpainting": 0.134,
+      "total": 1.171
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "layer_00_objects",
+        "semantic_group": "objects",
+        "fine_labels": [
+          "warm foreground subject",
+          "warm foreground subject",
+          "warm foreground subject"
+        ],
+        "area_ratio": 0.1838,
+        "depth_median": 0.8845,
+        "depth_p25": 0.7981,
+        "depth_p75": 0.9459,
+        "intrinsic_metrics": {
+          "psnr": 52.993,
+          "ssim": 1.0,
+          "mae": 0.00103,
+          "rmse": 0.00224
+        }
+      },
+      {
+        "rank": 1,
+        "name": "layer_01_objects_2",
+        "semantic_group": "objects_2",
+        "fine_labels": [
+          "warm foreground subject",
+          "warm foreground subject",
+          "warm foreground subject"
+        ],
+        "area_ratio": 0.1494,
+        "depth_median": 0.8343,
+        "depth_p25": 0.7718,
+        "depth_p75": 0.927,
+        "intrinsic_metrics": {
+          "psnr": 46.761,
+          "ssim": 1.0,
+          "mae": 0.00027,
+          "rmse": 0.00459
+        }
+      },
+      {
+        "rank": 2,
+        "name": "layer_02_objects_3",
+        "semantic_group": "objects_3",
+        "fine_labels": [
+          "warm foreground subject",
+          "midground / ambient region",
+          "midground / ambient region",
+          "warm foreground subject"
+        ],
+        "area_ratio": 0.251,
+        "depth_median": 0.5952,
+        "depth_p25": 0.5201,
+        "depth_p75": 0.6913,
+        "intrinsic_metrics": {
+          "psnr": 51.617,
+          "ssim": 0.9999,
+          "mae": 0.00049,
+          "rmse": 0.00263
+        }
+      },
+      {
+        "rank": 3,
+        "name": "layer_03_background_2",
+        "semantic_group": "background_2",
+        "fine_labels": [
+          "midground / ambient region",
+          "warm foreground subject",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.1594,
+        "depth_median": 0.2391,
+        "depth_p25": 0.1582,
+        "depth_p75": 0.3596,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 4,
+        "name": "layer_04_background",
+        "semantic_group": "background",
+        "fine_labels": [
+          "midground / ambient region",
+          "warm foreground subject",
+          "midground / ambient region"
+        ],
+        "area_ratio": 0.2612,
+        "depth_median": 0.226,
+        "depth_p25": 0.1112,
+        "depth_p75": 0.3891,
+        "intrinsic_metrics": {
+          "psnr": 62.545,
+          "ssim": 1.0,
+          "mae": 0.00037,
+          "rmse": 0.00075
+        }
+      }
+    ]
+  },
+  {
+    "image_name": "04_outdoor_rocket",
+    "width": 640,
+    "height": 427,
+    "num_layers": 5,
+    "recomposition_metrics": {
+      "psnr": 99.0,
+      "ssim": 1.0,
+      "mae": 0.0,
+      "rmse": 0.0
+    },
+    "avg_depth_margin": 0.1975,
+    "timings_sec": {
+      "depth": 0.028,
+      "segmentation": 0.419,
+      "ordering": 0.014,
+      "intrinsic": 0.638,
+      "inpainting": 0.148,
+      "total": 1.298
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "layer_00_objects",
+        "semantic_group": "objects",
+        "fine_labels": [
+          "foreground subject",
+          "water / reflective surface",
+          "water / reflective surface",
+          "water / reflective surface"
+        ],
+        "area_ratio": 0.0548,
+        "depth_median": 0.8642,
+        "depth_p25": 0.7758,
+        "depth_p75": 1.0,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 1,
+        "name": "layer_01_water_2",
+        "semantic_group": "water_2",
+        "fine_labels": [
+          "water / reflective surface",
+          "foreground subject",
+          "water / reflective surface",
+          "water / reflective surface"
+        ],
+        "area_ratio": 0.2478,
+        "depth_median": 0.6541,
+        "depth_p25": 0.5132,
+        "depth_p75": 0.7876,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 2,
+        "name": "layer_02_water",
+        "semantic_group": "water",
+        "fine_labels": [
+          "water / reflective surface",
+          "water / reflective surface",
+          "foreground subject",
+          "water / reflective surface"
+        ],
+        "area_ratio": 0.1966,
+        "depth_median": 0.3983,
+        "depth_p25": 0.3511,
+        "depth_p75": 0.5143,
+        "intrinsic_metrics": {
+          "psnr": 71.638,
+          "ssim": 1.0,
+          "mae": 1e-05,
+          "rmse": 0.00026
+        }
+      },
+      {
+        "rank": 3,
+        "name": "layer_03_water_3",
+        "semantic_group": "water_3",
+        "fine_labels": [
+          "water / reflective surface",
+          "water / reflective surface",
+          "midground / ambient region",
+          "water / reflective surface"
+        ],
+        "area_ratio": 0.2464,
+        "depth_median": 0.2827,
+        "depth_p25": 0.2221,
+        "depth_p75": 0.3673,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 1e-05
+        }
+      },
+      {
+        "rank": 4,
+        "name": "layer_04_background",
+        "semantic_group": "background",
+        "fine_labels": [
+          "midground / ambient region",
+          "water / reflective surface",
+          "water / reflective surface"
+        ],
+        "area_ratio": 0.2585,
+        "depth_median": 0.074,
+        "depth_p25": 0.0307,
+        "depth_p75": 0.1312,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "image_name": "05_stylized_landscape",
+    "width": 768,
+    "height": 512,
+    "num_layers": 5,
+    "recomposition_metrics": {
+      "psnr": 99.0,
+      "ssim": 1.0,
+      "mae": 0.0,
+      "rmse": 0.0
+    },
+    "avg_depth_margin": 0.1663,
+    "timings_sec": {
+      "depth": 0.044,
+      "segmentation": 0.586,
+      "ordering": 0.02,
+      "intrinsic": 0.998,
+      "inpainting": 0.223,
+      "total": 1.937
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "layer_00_ground",
+        "semantic_group": "ground",
+        "fine_labels": [
+          "ground / road / floor",
+          "foliage / grass"
+        ],
+        "area_ratio": 0.1595,
+        "depth_median": 0.6971,
+        "depth_p25": 0.584,
+        "depth_p75": 0.8445,
+        "intrinsic_metrics": {
+          "psnr": 36.694,
+          "ssim": 0.9997,
+          "mae": 0.00299,
+          "rmse": 0.01463
+        }
+      },
+      {
+        "rank": 1,
+        "name": "layer_01_vegetation_2",
+        "semantic_group": "vegetation_2",
+        "fine_labels": [
+          "foliage / grass"
+        ],
+        "area_ratio": 0.1055,
+        "depth_median": 0.6443,
+        "depth_p25": 0.6284,
+        "depth_p75": 0.6765,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      },
+      {
+        "rank": 2,
+        "name": "layer_02_vegetation",
+        "semantic_group": "vegetation",
+        "fine_labels": [
+          "foliage / grass",
+          "ground / road / floor",
+          "sky / upper backdrop"
+        ],
+        "area_ratio": 0.2525,
+        "depth_median": 0.5017,
+        "depth_p25": 0.4482,
+        "depth_p75": 0.5785,
+        "intrinsic_metrics": {
+          "psnr": 40.554,
+          "ssim": 0.9997,
+          "mae": 0.00128,
+          "rmse": 0.00938
+        }
+      },
+      {
+        "rank": 3,
+        "name": "layer_03_sky_2",
+        "semantic_group": "sky_2",
+        "fine_labels": [
+          "sky / upper backdrop",
+          "sky / upper backdrop",
+          "ground / road / floor"
+        ],
+        "area_ratio": 0.2531,
+        "depth_median": 0.1957,
+        "depth_p25": 0.1078,
+        "depth_p75": 0.2976,
+        "intrinsic_metrics": {
+          "psnr": 40.285,
+          "ssim": 0.9998,
+          "mae": 0.00547,
+          "rmse": 0.00968
+        }
+      },
+      {
+        "rank": 4,
+        "name": "layer_04_sky",
+        "semantic_group": "sky",
+        "fine_labels": [
+          "sky / upper backdrop",
+          "sky / upper backdrop"
+        ],
+        "area_ratio": 0.2296,
+        "depth_median": 0.0319,
+        "depth_p25": 0.0115,
+        "depth_p75": 0.0666,
+        "intrinsic_metrics": {
+          "psnr": 99.0,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0
+        }
+      }
+    ]
+  }
+]

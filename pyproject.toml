@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layered-repr"
+version = "1.0.0"
+description = "Layered Representations from a Single Image: semantic RGBA grouping, depth ordering, background inpainting, and intrinsic albedo/shading decomposition."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "transformers>=4.40.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-image>=0.22.0",
+    "opencv-python-headless>=4.8.0",
+    "matplotlib>=3.8.0",
+    "imageio>=2.33.0",
+    "reportlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+layered-repr = "layered_repr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,119 @@
+{
+  "image_name": "05_stylized_landscape",
+  "width": 768,
+  "height": 512,
+  "num_layers": 5,
+  "recomposition_metrics": {
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "mae": 0.0,
+    "rmse": 0.0
+  },
+  "avg_depth_margin": 0.1663,
+  "timings_sec": {
+    "depth": 0.044,
+    "segmentation": 0.586,
+    "ordering": 0.02,
+    "intrinsic": 0.998,
+    "inpainting": 0.223,
+    "total": 1.937
+  },
+  "layers": [
+    {
+      "rank": 0,
+      "name": "layer_00_ground",
+      "semantic_group": "ground",
+      "fine_labels": [
+        "ground / road / floor",
+        "foliage / grass"
+      ],
+      "area_ratio": 0.1595,
+      "depth_median": 0.6971,
+      "depth_p25": 0.584,
+      "depth_p75": 0.8445,
+      "intrinsic_metrics": {
+        "psnr": 36.694,
+        "ssim": 0.9997,
+        "mae": 0.00299,
+        "rmse": 0.01463
+      }
+    },
+    {
+      "rank": 1,
+      "name": "layer_01_vegetation_2",
+      "semantic_group": "vegetation_2",
+      "fine_labels": [
+        "foliage / grass"
+      ],
+      "area_ratio": 0.1055,
+      "depth_median": 0.6443,
+      "depth_p25": 0.6284,
+      "depth_p75": 0.6765,
+      "intrinsic_metrics": {
+        "psnr": 99.0,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    },
+    {
+      "rank": 2,
+      "name": "layer_02_vegetation",
+      "semantic_group": "vegetation",
+      "fine_labels": [
+        "foliage / grass",
+        "ground / road / floor",
+        "sky / upper backdrop"
+      ],
+      "area_ratio": 0.2525,
+      "depth_median": 0.5017,
+      "depth_p25": 0.4482,
+      "depth_p75": 0.5785,
+      "intrinsic_metrics": {
+        "psnr": 40.554,
+        "ssim": 0.9997,
+        "mae": 0.00128,
+        "rmse": 0.00938
+      }
+    },
+    {
+      "rank": 3,
+      "name": "layer_03_sky_2",
+      "semantic_group": "sky_2",
+      "fine_labels": [
+        "sky / upper backdrop",
+        "sky / upper backdrop",
+        "ground / road / floor"
+      ],
+      "area_ratio": 0.2531,
+      "depth_median": 0.1957,
+      "depth_p25": 0.1078,
+      "depth_p75": 0.2976,
+      "intrinsic_metrics": {
+        "psnr": 40.285,
+        "ssim": 0.9998,
+        "mae": 0.00547,
+        "rmse": 0.00968
+      }
+    },
+    {
+      "rank": 4,
+      "name": "layer_04_sky",
+      "semantic_group": "sky",
+      "fine_labels": [
+        "sky / upper backdrop",
+        "sky / upper backdrop"
+      ],
+      "area_ratio": 0.2296,
+      "depth_median": 0.0319,
+      "depth_p25": 0.0115,
+      "depth_p75": 0.0666,
+      "intrinsic_metrics": {
+        "psnr": 99.0,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    }
+  ]
+}

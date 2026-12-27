@@ -1,0 +1,127 @@
+{
+  "image_name": "01_person_astronaut",
+  "width": 512,
+  "height": 512,
+  "num_layers": 5,
+  "recomposition_metrics": {
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "mae": 0.0,
+    "rmse": 0.0
+  },
+  "avg_depth_margin": 0.1629,
+  "timings_sec": {
+    "depth": 0.079,
+    "segmentation": 0.427,
+    "ordering": 0.014,
+    "intrinsic": 0.611,
+    "inpainting": 0.159,
+    "total": 1.347
+  },
+  "layers": [
+    {
+      "rank": 0,
+      "name": "layer_00_objects",
+      "semantic_group": "objects",
+      "fine_labels": [
+        "foreground subject",
+        "ground / road / floor",
+        "sky / upper backdrop",
+        "midground / ambient region"
+      ],
+      "area_ratio": 0.2982,
+      "depth_median": 0.7733,
+      "depth_p25": 0.6847,
+      "depth_p75": 0.907,
+      "intrinsic_metrics": {
+        "psnr": 28.027,
+        "ssim": 0.9969,
+        "mae": 0.02045,
+        "rmse": 0.03969
+      }
+    },
+    {
+      "rank": 1,
+      "name": "layer_01_ground",
+      "semantic_group": "ground",
+      "fine_labels": [
+        "ground / road / floor",
+        "foreground subject",
+        "midground / ambient region",
+        "sky / upper backdrop"
+      ],
+      "area_ratio": 0.1971,
+      "depth_median": 0.7529,
+      "depth_p25": 0.6613,
+      "depth_p75": 0.8012,
+      "intrinsic_metrics": {
+        "psnr": 38.161,
+        "ssim": 0.9999,
+        "mae": 0.00197,
+        "rmse": 0.01236
+      }
+    },
+    {
+      "rank": 2,
+      "name": "layer_02_background",
+      "semantic_group": "background",
+      "fine_labels": [
+        "midground / ambient region",
+        "sky / upper backdrop",
+        "ground / road / floor",
+        "sky / upper backdrop"
+      ],
+      "area_ratio": 0.143,
+      "depth_median": 0.4111,
+      "depth_p25": 0.343,
+      "depth_p75": 0.5406,
+      "intrinsic_metrics": {
+        "psnr": 43.366,
+        "ssim": 0.9997,
+        "mae": 0.00185,
+        "rmse": 0.00679
+      }
+    },
+    {
+      "rank": 3,
+      "name": "layer_03_sky",
+      "semantic_group": "sky",
+      "fine_labels": [
+        "sky / upper backdrop",
+        "sky / upper backdrop",
+        "midground / ambient region",
+        "ground / road / floor"
+      ],
+      "area_ratio": 0.1536,
+      "depth_median": 0.3725,
+      "depth_p25": 0.29,
+      "depth_p75": 0.4371,
+      "intrinsic_metrics": {
+        "psnr": 99.0,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    },
+    {
+      "rank": 4,
+      "name": "layer_04_sky_2",
+      "semantic_group": "sky_2",
+      "fine_labels": [
+        "sky / upper backdrop",
+        "sky / upper backdrop",
+        "midground / ambient region"
+      ],
+      "area_ratio": 0.2109,
+      "depth_median": 0.1218,
+      "depth_p25": 0.0469,
+      "depth_p75": 0.2007,
+      "intrinsic_metrics": {
+        "psnr": 99.0,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    }
+  ]
+}
