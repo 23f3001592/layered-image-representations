@@ -60,8 +60,8 @@ def build_pdf(summary_json: Path, figures_dir: Path, output_pdf: Path) -> Path:
         pagesize=letter,
         leftMargin=1.0 * inch,
         rightMargin=1.0 * inch,
-        topMargin=0.85 * inch,
-        bottomMargin=0.85 * inch,
+        topMargin=0.72 * inch,
+        bottomMargin=0.72 * inch,
         title="Layered Representations from a Single Image",
         author="Gaurav Agnihotri",
     )
@@ -274,8 +274,8 @@ def build_pdf(summary_json: Path, figures_dir: Path, output_pdf: Path) -> Path:
                 ("LINEBELOW", (0, 0), (-1, 0), 0.7, colors.black),
                 ("LINEBELOW", (0, -1), (-1, -1), 1.1, colors.black),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
             ]
         )
     )
@@ -307,7 +307,7 @@ def build_pdf(summary_json: Path, figures_dir: Path, output_pdf: Path) -> Path:
             body_s,
         )
     )
-    story.append(Paragraph("w(x, y) = M(x, y) · exp(−12 ‖∇ chroma(x, y)‖₂) , &nbsp;&nbsp;&nbsp; I_lin ≈ A_lin ⊙ S_lin", eq_s))
+    story.append(Paragraph("w(x, y) = M(x, y) · exp(−12 |∇ chroma(x, y)|<sub>2</sub>), &nbsp;&nbsp;&nbsp; I<sub>lin</sub> ≈ A<sub>lin</sub> × S<sub>lin</sub>", eq_s))
     story.append(
         Paragraph(
             "Multi-scale normalized Gaussian convolution estimates smooth log-shading strictly over masked "
@@ -361,7 +361,7 @@ def build_pdf(summary_json: Path, figures_dir: Path, output_pdf: Path) -> Path:
                 Paragraph(f"{m['timings_sec']['total']:.2f}", cell_s),
             ]
         )
-    t2 = Table(r_rows, colWidths=[1.48 * inch, 0.78 * inch, 0.48 * inch, 0.85 * inch, 0.56 * inch, 0.90 * inch, 0.72 * inch, 0.65 * inch], repeatRows=1)
+    t2 = Table(r_rows, colWidths=[1.38 * inch, 0.78 * inch, 0.58 * inch, 0.85 * inch, 0.56 * inch, 0.90 * inch, 0.72 * inch, 0.65 * inch], repeatRows=1)
     t2.setStyle(
         TableStyle(
             [
