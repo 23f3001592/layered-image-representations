@@ -2,6 +2,14 @@
 
 **Deep Learning for Computer Vision (DLCV) Project**
 
+| Field | Details |
+|---|---|
+| **Name** | Gaurav Agnihotri |
+| **Roll No.** | `23f3001592` |
+| **Student Email** | `23f3001592@ds.study.iitm.ac.in` |
+| **Term** | Sept 2026 |
+| **GitHub Repository** | https://github.com/23f3001592/layered-image-representations |
+
 Given a single bitmap RGB image, this project decomposes the scene into a **depth-ordered stack of semantically grouped RGBA layers**, inpaints occluded background regions for clean editing/parallax, and performs **per-layer intrinsic appearance decomposition** into **albedo (reflectance)** and **shading (illumination)**.
 
 ## Key Features & Deliverables

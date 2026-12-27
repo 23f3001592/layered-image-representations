@@ -1,8 +1,14 @@
 # Layered Representations from a Single Image
 
-**Deep Learning for Computer Vision (DLCV) — Final Project Report**  
-**GitHub Account:** `23f3001592`  
-**Repository:** `https://github.com/23f3001592/layered-image-representations`
+**Deep Learning for Computer Vision (DLCV) — Final Project Report**
+
+| Field | Details |
+|---|---|
+| **Name** | Gaurav Agnihotri |
+| **Roll No.** | `23f3001592` |
+| **Student Email** | `23f3001592@ds.study.iitm.ac.in` |
+| **Term** | Sept 2026 |
+| **GitHub Repository** | https://github.com/23f3001592/layered-image-representations |
 
 ---
 

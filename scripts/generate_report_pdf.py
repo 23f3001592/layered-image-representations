@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 from typing import List
 
 import numpy as np
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -23,15 +25,22 @@ from reportlab.platypus import (
 )
 
 
-def _scaled_image(path: Path, max_w: float, max_h: float) -> RLImage | None:
+def _scaled_image(path: Path, max_w: float, max_h: float, max_px_w: int = 1500, jpeg_quality: int = 84) -> RLImage | None:
+    """Load, downscale, and JPEG-compress figure in memory so the PDF stays compact (< 2 MB) for GitHub preview."""
     if not path.exists():
         return None
-    from PIL import Image
-
-    with Image.open(path) as im:
-        iw, ih = im.size
+    with PILImage.open(path) as im:
+        rgb = im.convert("RGB")
+        iw, ih = rgb.size
+        if iw > max_px_w:
+            scale = max_px_w / float(iw)
+            rgb = rgb.resize((max_px_w, int(round(ih * scale))), PILImage.Resampling.LANCZOS)
+            iw, ih = rgb.size
+        buf = io.BytesIO()
+        rgb.save(buf, format="JPEG", quality=jpeg_quality, optimize=True)
+        buf.seek(0)
     ratio = min(max_w / float(iw), max_h / float(ih))
-    return RLImage(str(path), width=iw * ratio, height=ih * ratio)
+    return RLImage(buf, width=iw * ratio, height=ih * ratio)
 
 
 def build_pdf(
@@ -50,7 +59,7 @@ def build_pdf(
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
         title="Layered Representations from a Single Image — Project Report",
-        author="23f3001592",
+        author="Gaurav Agnihotri (23f3001592)",
     )
 
     styles = getSampleStyleSheet()
@@ -101,12 +110,44 @@ def build_pdf(
     story.append(Paragraph("Layered Representations from a Single Image", title_style))
     story.append(
         Paragraph(
-            "Deep Learning for Computer Vision (DLCV) &nbsp;|&nbsp; GitHub: <b>23f3001592</b> &nbsp;|&nbsp; "
+            "Deep Learning for Computer Vision (DLCV) &nbsp;|&nbsp; "
             "Semantic RGBA Grouping, Depth Ordering &amp; Intrinsic Albedo/Shading Split",
             subtitle_style,
         )
     )
-    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#2A9D8F"), spaceAfter=12))
+    info_style = ParagraphStyle(
+        "InfoCell",
+        parent=styles["Normal"],
+        fontSize=8.8,
+        leading=12,
+        textColor=colors.HexColor("#0f172a"),
+    )
+    info_tbl = Table(
+        [
+            [
+                Paragraph("<b>Name:</b> Gaurav Agnihotri", info_style),
+                Paragraph("<b>Roll No.:</b> 23f3001592", info_style),
+            ],
+            [
+                Paragraph("<b>Student Email:</b> 23f3001592@ds.study.iitm.ac.in", info_style),
+                Paragraph("<b>Term:</b> Sept 2026 &nbsp;|&nbsp; <b>GitHub:</b> github.com/23f3001592", info_style),
+            ],
+        ],
+        colWidths=[3.5 * inch, 3.5 * inch],
+    )
+    info_tbl.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f1f5f9")),
+                ("BOX", (0, 0), (-1, -1), 0.7, colors.HexColor("#cbd5e1")),
+                ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+                ("PADDING", (0, 0), (-1, -1), 5.5),
+            ]
+        )
+    )
+    story.append(info_tbl)
+    story.append(Spacer(1, 8))
+    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#2A9D8F"), spaceAfter=10))
 
     # Executive Summary / Abstract
     avg_psnr = float(np.mean([m["recomposition_metrics"]["psnr"] for m in manifests]))
